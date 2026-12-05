@@ -13,7 +13,7 @@ const Footer = () => {
             <div className="row">
               <div className="column">
                 <img
-                  src="tbtLogo.png"
+                  src="/tbtLogo.png"
                   alt="TBT Logo"
                   style={{
                     height: "132px",

@@ -17,6 +17,7 @@ const Events = () => {
         padding: 10,
       }}
     >
+      <p className="chapter-kicker">Chapter 04 <span>·</span> What We Do</p>
       <h1 className="title">Our Major Initiatives</h1>
       <Carousel
         additionalTransfrom={0}

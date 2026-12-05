@@ -11,7 +11,7 @@ const Team = () => {
         <div className="border">
           <div className="avatarBG">
             <div className="avatar">
-              <img src={"teamMembers23Images/" + data.image} alt="image" />
+              <img src={"/teamMembers23Images/" + data.image} alt={data.designation} />
             </div>
           </div>
           <p>
@@ -25,6 +25,7 @@ const Team = () => {
   }
   return (
     <div className="section" id="team">
+      <p className="chapter-kicker">Chapter 05 <span>·</span> The People Behind It</p>
       <div className="head">Our Team</div>
 
       <div className="row">

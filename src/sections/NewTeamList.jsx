@@ -10,7 +10,7 @@ const TeamSection = () => {
         <div className="border">
           <div className="avatarBG">
             <div className="avatar">
-              <img src={"teamMembers21Images/" + data.image} alt="image" />
+              <img src={"/teamMembers21Images/" + data.image} alt={data.designation} />
             </div>
           </div>
           <p>

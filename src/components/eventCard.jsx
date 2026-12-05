@@ -18,7 +18,7 @@ const EventCard = ({ event }) => {
     >
       <div id="card">
         <img
-          src={`eventImages/${imagePath}`}
+          src={`/eventImages/${imagePath}`}
           style={{
             width: "100%",
             height: "100%",

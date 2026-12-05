@@ -25,9 +25,10 @@ const About = () => {
           alignItems: "center",
         }}
       >
+        <p className="chapter-kicker">Chapter 01 <span>·</span> The Beginning</p>
         <div data-aos="slide-left">
           <div id="head_about" className="box-1-abo">
-            <h1>About TBT</h1>
+            <h1>A community<br /><em>built around stories.</em></h1>
           </div>
           <img
             className="gir_pho"
