@@ -1,85 +1,130 @@
-import Carousel from "react-multi-carousel";
-import "react-multi-carousel/lib/styles.css";
-import "../styles/events.css";
+import { useState } from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import events from "../eventsData.json";
-import EventCard from "../components/eventCard";
-import useMediaQuery from "../hooks/useMediaQuery";
 
+export default function Events() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const reduceMotion = useReducedMotion();
+  const activeEvent = events[activeIndex];
+  const previousIndex = (activeIndex - 1 + events.length) % events.length;
+  const nextIndex = (activeIndex + 1) % events.length;
 
-const Events = () => {
-  const isMobile = !useMediaQuery("(min-width: 960px)");
+  const chooseEvent = (index) =>
+    setActiveIndex((index + events.length) % events.length);
+
   return (
-    <div
-      className="section"
+    <section
+      className="journal-archive"
       id="events"
-      style={{
-        backgroundColor: "#53171b",
-        padding: 10,
-      }}
+      aria-labelledby="journal-title"
     >
-      <p className="chapter-kicker">Chapter 04 <span>·</span> What We Do</p>
-      <h1 className="title">Our Major Initiatives</h1>
-      <Carousel
-        additionalTransfrom={0}
-        arrows
-        autoPlay={isMobile ? true : false} 
-        autoPlaySpeed={5000}
-        centerMode={false}
-        className=""
-        containerClass="container-with-dots"
-        dotListClass=""
-        draggable
-        focusOnSelect={true}
-        infinite
-        itemClass=""
-        keyBoardControl
-        minimumTouchDrag={80}
-        pauseOnHover={true}
-        renderArrowsWhenDisabled={false}
-        renderButtonGroupOutside={false}
-        renderDotsOutside={false}
-        responsive={{
-          desktop: {
-            breakpoint: {
-              max: 3000,
-              min: 1024,
-            },
-            items: 3,
-            partialVisibilityGutter: 40,
-          },
-          mobile: {
-            breakpoint: {
-              max: 464,
-              min: 0,
-            },
-            items: 1,
-            partialVisibilityGutter: 30,
-          },
-          tablet: {
-            breakpoint: {
-              max: 1024,
-              min: 464,
-            },
-            items: 2,
-            partialVisibilityGutter: 30,
-          },
-        }}
-        rewind={true}
-        rewindWithAnimation={true}
-        rtl={false}
-        shouldResetAutoplay
-        showDots={true}
-        sliderClass=""
-        slidesToSlide={1}
-        swipeable
-        transitionDuration={1000}
-      >
-        {events.map((event, index) => (
-          <EventCard key={index} event={event} />
-        ))}
-      </Carousel>
-    </div>
-  );
-};
+      <div className="journal-inner">
+        <header className="journal-header">
+          <p className="chapter-kicker">
+            Chapter 04 <span>·</span> The TBT Journal
+          </p>
+          <h2 id="journal-title">
+            Moments worth
+            <br />
+            <em>keeping.</em>
+          </h2>
+          <p>Notes from the initiatives and gatherings in our archive.</p>
+        </header>
 
-export default Events;
+        <div className="journal-spread" aria-live="polite">
+          <div className="journal-image-stack">
+            <img
+              className="journal-image-back journal-image-back--one"
+              src={`/eventImages/${events[previousIndex].imagePath}`}
+              alt=""
+              aria-hidden="true"
+            />
+            <img
+              className="journal-image-back journal-image-back--two"
+              src={`/eventImages/${events[nextIndex].imagePath}`}
+              alt=""
+              aria-hidden="true"
+            />
+            <motion.figure
+              className="journal-image-front"
+              key={activeEvent.title}
+              initial={{
+                opacity: 0,
+                y: reduceMotion ? 0 : 18,
+                rotate: reduceMotion ? 0 : -1.2,
+              }}
+              animate={{ opacity: 1, y: 0, rotate: 0 }}
+              transition={{
+                duration: reduceMotion ? 0 : 0.38,
+                ease: "easeOut",
+              }}
+            >
+              <img
+                src={`/eventImages/${activeEvent.imagePath}`}
+                alt={`TBT initiative: ${activeEvent.title}`}
+              />
+              <figcaption>From the TBT archive</figcaption>
+            </motion.figure>
+          </div>
+
+          <article className="journal-entry">
+            <p className="journal-entry-number">
+              Archive entry {String(activeIndex + 1).padStart(2, "0")}{" "}
+              <span>/ {String(events.length).padStart(2, "0")}</span>
+            </p>
+            <h3>{activeEvent.title}</h3>
+            <p className="journal-description">{activeEvent.description}</p>
+            <ul className="journal-tags" aria-label="Topics">
+              {activeEvent.tags.map((tag) => (
+                <li key={tag}>{tag}</li>
+              ))}
+            </ul>
+            <a
+              className="journal-link"
+              href={activeEvent.url}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Explore this story <span aria-hidden="true">↗</span>
+            </a>
+            <div className="journal-controls" aria-label="Browse initiatives">
+              <button
+                type="button"
+                onClick={() => chooseEvent(previousIndex)}
+                aria-label="Previous initiative"
+              >
+                ←
+              </button>
+              <span>
+                {String(activeIndex + 1).padStart(2, "0")} <i />{" "}
+                {String(events.length).padStart(2, "0")}
+              </span>
+              <button
+                type="button"
+                onClick={() => chooseEvent(nextIndex)}
+                aria-label="Next initiative"
+              >
+                →
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <nav className="journal-index" aria-label="Choose an initiative">
+          {events.map((event, index) => (
+            <button
+              key={event.title}
+              type="button"
+              className={activeIndex === index ? "is-active" : ""}
+              aria-current={activeIndex === index ? "true" : undefined}
+              onClick={() => chooseEvent(index)}
+            >
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              {event.title}
+            </button>
+          ))}
+        </nav>
+      </div>
+    </section>
+  );
+}
