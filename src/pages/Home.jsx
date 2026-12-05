@@ -8,6 +8,7 @@ import WritersForum from "../sections/WritersForum";
 import ReadersForum from "../sections/ReadersForum";
 import { HashLink } from "react-router-hash-link";
 import "../styles/redesign.css";
+import "../styles/chapter-one.css";
 
 const Home = () => (
   <main className="home-redesign">
