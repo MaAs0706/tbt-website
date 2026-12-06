@@ -1,5 +1,7 @@
 import { useRef, useState } from "react";
 import {
+  AnimatePresence,
+  motion,
   useMotionValueEvent,
   useReducedMotion,
   useScroll,
@@ -66,13 +68,17 @@ export default function ForumsExperience() {
   });
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
-    const next = value < 0.34 ? 0 : value < 0.68 ? 1 : 2;
+    const next = value < 1 / 3 ? 0 : value < 2 / 3 ? 1 : 2;
     setActive((current) => (current === next ? current : next));
   });
 
   const jumpToRoom = (index) => {
-    const top = sectionRef.current?.offsetTop ?? 0;
-    const roomOffset = (index + 0.5) * window.innerHeight;
+    const top = sectionRef.current
+      ? sectionRef.current.getBoundingClientRect().top + window.scrollY
+      : 0;
+    const sectionHeight =
+      sectionRef.current?.offsetHeight ?? 4 * window.innerHeight;
+    const roomOffset = ((index + 0.5) / rooms.length) * sectionHeight;
     window.scrollTo({
       top: top + roomOffset,
       behavior: reduceMotion ? "auto" : "smooth",
@@ -87,14 +93,21 @@ export default function ForumsExperience() {
       aria-labelledby="forum-chapter-title"
     >
       <div className={`forum-stage forum-stage--${room.ornament}`}>
-        <div
-          className="forum-active-backdrop"
-          style={{
-            backgroundImage: room.image ? `url("${room.image}")` : undefined,
-          }}
-          role="img"
-          aria-label={room.imageAlt}
-        />
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={room.id}
+            className="forum-active-backdrop"
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: reduceMotion ? 0 : 0.42, ease: "easeOut" }}
+            style={{
+              backgroundImage: room.image ? `url("${room.image}")` : undefined,
+            }}
+            role="img"
+            aria-label={room.imageAlt}
+          />
+        </AnimatePresence>
         {room.ornament === "hall" && (
           <>
             <HallLines />
@@ -105,6 +118,14 @@ export default function ForumsExperience() {
               aria-hidden="true"
             />
           </>
+        )}
+        {room.ornament === "study" && (
+          <img
+            className="forum-writing-pen"
+            src="/assets/pen-svgrepo-com%201.png"
+            alt=""
+            aria-hidden="true"
+          />
         )}
         <div className="forum-stage-shade" aria-hidden="true" />
 
@@ -149,7 +170,6 @@ export default function ForumsExperience() {
           <p>{room.copy}</p>
           <span className="forum-scene-note">A TBT forum</span>
         </article>
-        <p className="forum-stage-image-label">{room.imageAlt}</p>
         <button
           className="forum-scene-skip"
           type="button"
@@ -166,7 +186,7 @@ export default function ForumsExperience() {
             Chapter 02 <span>·</span> Our Forums
           </p>
           <h2>
-            Many ways to find <em>your voice.</em>
+            Many ways to <em>find your voice.</em>
           </h2>
         </header>
         {rooms.map((item) => (
@@ -196,6 +216,14 @@ export default function ForumsExperience() {
                     aria-hidden="true"
                   />
                 </>
+              )}
+              {item.ornament === "study" && (
+                <img
+                  className="forum-writing-pen"
+                  src="/assets/pen-svgrepo-com%201.png"
+                  alt=""
+                  aria-hidden="true"
+                />
               )}
             </div>
             <p className="forum-scene-kicker">
