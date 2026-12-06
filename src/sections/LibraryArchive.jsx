@@ -1,13 +1,13 @@
 import { useState } from "react";
 
 const decorativeVolumes = [
-  { width: 38, height: 176, shade: "moss" },
-  { width: 54, height: 205, shade: "umber" },
-  { width: 42, height: 188, shade: "pine" },
-  { width: 64, height: 220, shade: "clay" },
-  { width: 35, height: 164, shade: "olive" },
-  { width: 52, height: 196, shade: "ink" },
-  { width: 44, height: 182, shade: "umber" },
+  { width: 38, height: 176, shade: "moss", title: "Moonlit Tales" },
+  { width: 54, height: 205, shade: "umber", title: "The Wildwood" },
+  { width: 42, height: 188, shade: "pine", title: "Ink & Ember" },
+  { width: 64, height: 220, shade: "clay", title: "Secret Garden" },
+  { width: 35, height: 164, shade: "olive", title: "Lost Letters" },
+  { width: 52, height: 196, shade: "ink", title: "Quiet Atlas" },
+  { width: 44, height: 182, shade: "umber", title: "The Last Page" },
 ];
 
 export default function LibraryArchive() {
@@ -46,8 +46,9 @@ export default function LibraryArchive() {
                 "--volume-width": `${volume.width}px`,
                 "--volume-height": `${volume.height}px`,
               }}
-              aria-hidden="true"
-            />
+            >
+              <span className="archive-spine-title">{volume.title}</span>
+            </span>
           ))}
           <button
             className={`archive-featured-volume${isOpen ? " is-open" : ""}`}
@@ -69,8 +70,9 @@ export default function LibraryArchive() {
                 "--volume-width": `${volume.width}px`,
                 "--volume-height": `${volume.height}px`,
               }}
-              aria-hidden="true"
-            />
+            >
+              <span className="archive-spine-title">{volume.title}</span>
+            </span>
           ))}
         </div>
         <div className="archive-shelf-bottom" aria-hidden="true" />

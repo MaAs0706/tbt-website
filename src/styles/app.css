@@ -17,7 +17,7 @@ html {
     bottom: 35px;
     left: 30px;
     width: fit-content;
-    color: #d3cfb1;
+    color: #f3f0e8;
     z-index: 2;
   }
 }
@@ -29,21 +29,21 @@ img {
   -ms-user-select: none;
 }
 
-/* Subtle forest and bronze scrollbars */
+/* Monochrome comic-page scrollbars */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #101917;
+  background: #111;
 }
 
 ::-webkit-scrollbar-thumb {
-  border: 2px solid #101917;
+  border: 2px solid #111;
   border-radius: 99px;
-  background: #66786d;
+  background: #777;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #b69a69;
+  background: #f3f0e8;
 }

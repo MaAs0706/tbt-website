@@ -1,4 +1,74 @@
 /* Chapter 02 · the three rooms */
+.chapter-transition {
+  --transition-height: clamp(78px, 10vh, 132px);
+  position: relative;
+  z-index: 4;
+  height: var(--transition-height);
+  margin-bottom: calc(var(--transition-height) * -1);
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.chapter-transition::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: linear-gradient(
+    180deg,
+    var(--transition-from) 0%,
+    color-mix(in srgb, var(--transition-from) 45%, var(--transition-to)) 46%,
+    var(--transition-to) 100%
+  );
+}
+.chapter-transition::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(32vw, 340px);
+  height: 1px;
+  content: "";
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(200, 177, 132, 0.45),
+    transparent
+  );
+  transform: translate(-50%, -50%);
+}
+.chapter-transition span {
+  position: relative;
+  z-index: 1;
+  width: 8px;
+  height: 8px;
+  border: 1px solid rgba(218, 194, 153, 0.62);
+  background: var(--transition-to);
+  transform: rotate(45deg);
+}
+.chapter-transition--paper-to-green {
+  --transition-from: #efe7d7;
+  --transition-to: #102b26;
+}
+.chapter-transition--forest-to-forest {
+  --transition-from: #0a211e;
+  --transition-to: #071916;
+}
+.chapter-transition--forest-to-paper {
+  --transition-from: #081815;
+  --transition-to: #efe7d7;
+}
+.chapter-transition--paper-to-forest {
+  --transition-from: #efe7d7;
+  --transition-to: #071b19;
+}
+.chapter-transition--forest-to-night {
+  --transition-from: #0a211e;
+  --transition-to: #081c1a;
+}
+.chapter-transition--night-to-night {
+  --transition-from: #081c1a;
+  --transition-to: #061c1b;
+}
+
 .forum-experience {
   position: relative;
   height: 400svh;
@@ -437,6 +507,20 @@
   writing-mode: vertical-rl;
   transform: translateX(-50%) rotate(180deg);
   transition: opacity 0.2s ease;
+}
+.archive-spine-title {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  max-height: calc(100% - 30px);
+  color: rgba(240, 229, 206, 0.76);
+  font: 400 9px/1.3 var(--serif);
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+  transform: translate(-50%, -50%) rotate(180deg);
 }
 .archive-featured-volume:hover .archive-volume-title,
 .archive-featured-volume:focus-visible .archive-volume-title,
@@ -927,7 +1011,7 @@
       rgba(8, 29, 26, 0.66) 52%,
       rgba(5, 23, 21, 0.58)
     ),
-    url("/assets/library-hero.png") center 43% / cover no-repeat;
+    url("/assets/childLookingAtFire.png") 62% 56% / cover no-repeat;
   filter: saturate(0.82);
   transform: scale(1.02);
 }
@@ -1084,14 +1168,25 @@
     background-position: 58% 48%;
   }
   .forum-mobile-room--hall .forum-mobile-image {
+    background-color: #20352d;
+    background-image: radial-gradient(
+        ellipse at 68% 30%,
+        rgba(192, 158, 103, 0.27),
+        transparent 34%
+      ),
+      linear-gradient(155deg, #263b32, #101f1b 72%);
     background-position: center 35%;
-    filter: sepia(0.16) saturate(0.75);
   }
   .forum-mobile-room--hall .forum-hall-lines {
     z-index: 1;
     right: 4%;
     width: 62%;
     opacity: 0.8;
+  }
+  .forum-mobile-room--hall .forum-microphone {
+    top: 31%;
+    right: 16%;
+    width: 42px;
   }
   .forum-mobile-room--study .forum-mobile-image {
     background-color: #5b4632;
@@ -1462,8 +1557,14 @@
 }
 .forum-stage--hall .forum-active-backdrop {
   left: 50%;
+  background-color: #20352d;
+  background-image: radial-gradient(
+      ellipse at 68% 30%,
+      rgba(192, 158, 103, 0.27),
+      transparent 34%
+    ),
+    linear-gradient(155deg, #263b32, #101f1b 72%);
   background-position: center 38%;
-  filter: grayscale(0.45) sepia(0.14) saturate(0.8);
 }
 .forum-stage--hall .forum-stage-shade {
   background: linear-gradient(
@@ -1478,6 +1579,15 @@
 .forum-stage--hall .forum-hall-lines {
   z-index: 3;
   width: min(43vw, 540px);
+}
+.forum-stage--hall .forum-microphone {
+  position: absolute;
+  z-index: 3;
+  top: 31%;
+  right: 25%;
+  width: clamp(42px, 5vw, 68px);
+  opacity: 0.58;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.25));
 }
 .forum-stage--study .forum-active-backdrop {
   left: 43%;

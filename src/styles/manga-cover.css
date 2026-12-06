@@ -1,0 +1,801 @@
+/* Stage 1: compose the landing page as a manga spread. */
+.home-redesign .hero.manga-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: max(760px, 100svh);
+  padding: 132px clamp(20px, 4vw, 68px) 94px;
+  color: #111;
+  background: #e8e3d8;
+}
+.home-redesign .hero.manga-cover::before {
+  z-index: -1;
+  inset: 0;
+  opacity: 0.38;
+  clip-path: none;
+  background: radial-gradient(
+        circle,
+        rgba(17, 17, 17, 0.2) 0 0.7px,
+        transparent 0.9px
+      )
+      0 0 / 7px 7px,
+    linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent 58%);
+}
+.home-redesign .hero.manga-cover::after {
+  display: none;
+}
+.manga-page {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  width: min(100%, 1240px);
+  height: min(68svh, 660px);
+  min-height: 500px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(0, 1.18fr) minmax(0, 0.72fr) minmax(0, 0.62fr);
+  grid-template-areas:
+    "title title title title title title title title reading reading reading reading"
+    "tagline tagline tagline tagline community community community community reading reading reading reading"
+    "tagline tagline tagline tagline join join join join join join join join";
+  gap: 8px;
+  margin: 0 auto;
+  padding: 8px;
+  background: #111;
+  box-shadow: 0 18px 48px rgba(17, 17, 17, 0.18);
+  animation: manga-page-arrive 650ms ease-out both;
+}
+.manga-panel {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 2px solid #111;
+}
+.manga-panel--title {
+  display: flex;
+  grid-area: title;
+  align-items: center;
+  padding: clamp(22px, 4vw, 52px);
+  color: #fff;
+  background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.2) 0 0.7px,
+        transparent 1px
+      )
+      0 0 / 6px 6px,
+    linear-gradient(125deg, #111 0 55%, #252525 100%);
+  animation: manga-panel-arrive 560ms 80ms ease-out both;
+}
+.manga-panel-copy {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+.manga-panel-label,
+.manga-narration {
+  display: block;
+  margin: 0 0 17px;
+  font: 600 8px/1.45 var(--sans);
+  letter-spacing: 0.19em;
+  text-transform: uppercase;
+}
+.manga-panel-label {
+  color: #d0cdc5;
+}
+.manga-panel-label span {
+  padding: 0 6px;
+}
+.home-redesign .hero .manga-panel--title h1 {
+  display: grid;
+  max-width: 100%;
+  margin: 0;
+  color: #fff;
+  font-size: clamp(52px, 7vw, 101px);
+  letter-spacing: -0.055em;
+  line-height: 0.83;
+  text-transform: uppercase;
+}
+.home-redesign .hero .manga-panel--title h1 span:last-child {
+  margin-left: clamp(19px, 5vw, 75px);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.85);
+  color: transparent;
+}
+.manga-panel-caption {
+  max-width: 350px;
+  margin: 17px 0 0;
+  color: rgba(243, 240, 232, 0.78);
+  font: italic 13px/1.6 var(--serif);
+}
+.manga-open-book {
+  position: absolute;
+  right: 3%;
+  bottom: 5%;
+  width: clamp(120px, 19vw, 250px);
+  color: rgba(255, 255, 255, 0.68);
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+  transform: rotate(-7deg);
+}
+.manga-open-book path:nth-child(2n) {
+  stroke-width: 1;
+}
+.manga-panel-index {
+  position: absolute;
+  right: 15px;
+  top: 14px;
+  color: rgba(255, 255, 255, 0.55);
+  font: 500 8px var(--sans);
+  letter-spacing: 0.16em;
+}
+.manga-panel--reading {
+  grid-area: reading;
+  background: #252525;
+  animation: manga-panel-arrive 560ms 160ms ease-out both;
+}
+.manga-panel--reading img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 42%;
+  filter: grayscale(1) contrast(1.2) brightness(0.82);
+}
+.manga-panel--reading::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background: radial-gradient(
+      circle,
+      rgba(0, 0, 0, 0.32) 0 0.65px,
+      transparent 0.9px
+    )
+    0 0 / 5px 5px;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.manga-panel--reading figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  padding: 12px 14px;
+  color: #111;
+  background: #f3f0e8;
+  font: italic 12px var(--serif);
+}
+.manga-panel--tagline {
+  grid-area: tagline;
+  padding: clamp(21px, 3vw, 36px);
+  background: #f3f0e8;
+  background-image: radial-gradient(
+    circle,
+    rgba(17, 17, 17, 0.18) 0 0.65px,
+    transparent 0.9px
+  );
+  background-size: 7px 7px;
+  animation: manga-panel-arrive 560ms 230ms ease-out both;
+}
+.manga-panel--tagline .manga-narration,
+.manga-panel--community .manga-narration {
+  color: #4a4a4a;
+}
+.manga-panel--tagline p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #111;
+  font: italic 400 clamp(24px, 3vw, 42px) / 1.08 var(--serif);
+}
+.manga-panel-spark {
+  position: absolute;
+  right: 20px;
+  bottom: 12px;
+  color: rgba(17, 17, 17, 0.24);
+  font-size: 32px;
+}
+.manga-panel--community {
+  grid-area: community;
+  padding: clamp(18px, 2.6vw, 30px);
+  background: #d0cdc5;
+  background-image: repeating-linear-gradient(
+    135deg,
+    transparent 0 8px,
+    rgba(17, 17, 17, 0.055) 9px,
+    transparent 10px 14px
+  );
+  animation: manga-panel-arrive 560ms 300ms ease-out both;
+}
+.manga-panel--community > p {
+  margin: 0;
+  color: #111;
+  font: 500 clamp(17px, 2.1vw, 27px) / 1.22 var(--sans);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+.manga-community-rule {
+  position: absolute;
+  right: 12%;
+  bottom: 19px;
+  left: 12%;
+  height: 3px;
+  background: #111;
+  transform: rotate(-2deg);
+}
+.manga-panel--join {
+  display: flex;
+  grid-area: join;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 18px clamp(20px, 3vw, 38px);
+  color: #fff;
+  background: #252525;
+  animation: manga-panel-arrive 560ms 370ms ease-out both;
+}
+.manga-speech {
+  position: relative;
+  display: block;
+  padding: 10px 15px;
+  color: #111;
+  border: 2px solid #111;
+  border-radius: 50%;
+  background: #fff;
+  font: italic 12px/1.2 var(--serif);
+  text-align: center;
+  transform: rotate(-4deg);
+}
+.manga-speech::after {
+  position: absolute;
+  right: 8px;
+  bottom: -7px;
+  width: 11px;
+  height: 11px;
+  content: "";
+  border-right: 2px solid #111;
+  background: #fff;
+  transform: skew(-25deg) rotate(40deg);
+}
+.manga-panel--join .outline-cta {
+  min-height: 42px;
+  margin: 0 auto 0 0;
+  padding: 10px 17px;
+  color: #111;
+  border: 2px solid #fff;
+  border-radius: 0;
+  background: #fff;
+  font: 600 10px var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.manga-panel--join .outline-cta:hover {
+  color: #fff;
+  background: transparent;
+}
+.manga-join-link {
+  color: #fff;
+  font: 500 9px/1.4 var(--sans);
+  letter-spacing: 0.1em;
+  text-decoration-color: rgba(255, 255, 255, 0.65);
+  text-underline-offset: 4px;
+  text-transform: uppercase;
+}
+.hero-page-transition {
+  z-index: 2;
+  height: clamp(115px, 16vh, 190px);
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(232, 227, 216, 0.7) 54%,
+    #efe7d7 100%
+  );
+}
+
+body:has(.home-redesign) .site-header {
+  color: #f3f0e8;
+  border-color: rgba(243, 240, 232, 0.45);
+  background: rgba(17, 17, 17, 0.9);
+  backdrop-filter: blur(8px);
+}
+body:has(.home-redesign) .brand {
+  border-color: rgba(243, 240, 232, 0.66);
+}
+body:has(.home-redesign) .brand img {
+  filter: grayscale(1) brightness(1.7) contrast(0.9);
+}
+body:has(.home-redesign) .site-header .nav-link,
+body:has(.home-redesign) .site-header .nav-about-toggle,
+body:has(.home-redesign) .site-header .nav-dropdown a {
+  color: #f3f0e8;
+}
+body:has(.home-redesign) .site-header .nav-link::after,
+body:has(.home-redesign) .nav-about-toggle::after {
+  background: #d0cdc5;
+}
+body:has(.home-redesign) .nav-dropdown,
+body:has(.home-redesign) .primary-nav {
+  border-color: rgba(243, 240, 232, 0.3);
+  background: #252525;
+}
+body:has(.home-redesign) .nav-join {
+  color: #111;
+  border-color: #f3f0e8;
+  border-radius: 0;
+  background: #f3f0e8;
+  font: 600 10px var(--sans);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+body:has(.home-redesign) .nav-join:hover {
+  color: #fff;
+  background: transparent;
+}
+body:has(.home-redesign) .menu-toggle {
+  border-color: rgba(243, 240, 232, 0.7);
+}
+body:has(.home-redesign) .menu-toggle span {
+  background: #f3f0e8;
+}
+
+@keyframes manga-page-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes manga-panel-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1000px) {
+  .home-redesign .hero.manga-cover {
+    min-height: max(700px, 100svh);
+    padding: 120px 22px 85px;
+  }
+  .manga-page {
+    width: min(100%, 820px);
+    height: min(68svh, 590px);
+    min-height: 480px;
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1.15fr) minmax(0, 0.72fr) minmax(0, 0.55fr);
+    grid-template-areas:
+      "title title title title title reading reading reading"
+      "tagline tagline tagline tagline community community community community"
+      "tagline tagline tagline tagline join join join join";
+  }
+  .home-redesign .hero .manga-panel--title h1 {
+    font-size: clamp(49px, 7.6vw, 78px);
+  }
+  .manga-open-book {
+    width: 22vw;
+  }
+}
+
+@media (max-width: 650px) {
+  .home-redesign .hero.manga-cover {
+    display: block;
+    min-height: max(870px, 100svh);
+    padding: 112px 14px 82px;
+  }
+  .manga-page {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: 205px 150px 150px 112px;
+    grid-template-areas:
+      "title title title title title title"
+      "reading reading reading tagline tagline tagline"
+      "reading reading reading community community community"
+      "join join join join join join";
+    gap: 6px;
+    padding: 6px;
+  }
+  .manga-panel {
+    border-width: 1.5px;
+  }
+  .manga-panel--title {
+    padding: 20px;
+  }
+  .manga-panel-label {
+    margin-bottom: 14px;
+    font-size: 7px;
+  }
+  .home-redesign .hero .manga-panel--title h1 {
+    font-size: clamp(45px, 11.8vw, 69px);
+  }
+  .home-redesign .hero .manga-panel--title h1 span:last-child {
+    margin-left: 25px;
+  }
+  .manga-panel-caption {
+    max-width: 230px;
+    margin-top: 12px;
+    font-size: 11px;
+  }
+  .manga-open-book {
+    right: 3%;
+    bottom: 5%;
+    width: 31vw;
+    opacity: 0.58;
+  }
+  .manga-panel--tagline,
+  .manga-panel--community {
+    padding: 15px 13px;
+  }
+  .manga-narration {
+    margin-bottom: 12px;
+    font-size: 6px;
+    letter-spacing: 0.11em;
+  }
+  .manga-panel--tagline p {
+    font-size: clamp(19px, 5.3vw, 28px);
+  }
+  .manga-panel--community > p {
+    font-size: clamp(14px, 4vw, 20px);
+  }
+  .manga-panel--reading figcaption {
+    padding: 9px;
+    font-size: 10px;
+  }
+  .manga-panel--join {
+    gap: 10px;
+    padding: 12px;
+  }
+  .manga-speech {
+    padding: 8px 10px;
+    font-size: 9px;
+  }
+  .manga-panel--join .outline-cta {
+    min-height: 38px;
+    gap: 7px;
+    padding: 8px 10px;
+    font-size: 8px;
+  }
+  .manga-join-link {
+    max-width: 94px;
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 370px) {
+  .home-redesign .hero .manga-panel--title h1 {
+    font-size: 43px;
+  }
+  .manga-panel--join {
+    gap: 6px;
+    padding: 9px;
+  }
+  .manga-speech {
+    padding: 7px 8px;
+    font-size: 8px;
+  }
+  .manga-panel--join .outline-cta {
+    padding: 7px 8px;
+    font-size: 7px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manga-page,
+  .manga-panel {
+    animation: none;
+  }
+}
+
+/* Page 02 continues the cover as an asymmetric comic spread. */
+.home-redesign #about.manga-about {
+  position: relative;
+  display: block;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 clamp(20px, 4vw, 68px) 72px;
+  color: #111;
+  background: #f3f0e8;
+}
+.about-comic-page {
+  width: min(100%, 1240px);
+  margin: 0 auto;
+  padding: 8px;
+  border: 2px solid #111;
+  background: #111;
+  box-shadow: 0 18px 48px rgba(17, 17, 17, 0.13);
+}
+.about-page-heading {
+  position: relative;
+  display: grid;
+  min-height: 132px;
+  grid-template-columns: 1fr auto;
+  align-content: center;
+  gap: 11px 24px;
+  padding: 23px clamp(22px, 4vw, 50px);
+  border: 2px solid #111;
+  background: #f3f0e8;
+}
+.about-page-kicker {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #494949;
+  font: 600 8px var(--sans);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.about-page-kicker span {
+  padding: 0 6px;
+}
+.home-redesign #about .about-page-heading h2 {
+  margin: 0;
+  color: #111;
+  font: 400 clamp(32px, 4.3vw, 58px) / 1 var(--serif);
+  letter-spacing: -0.04em;
+  text-align: left;
+}
+.home-redesign #about .about-page-heading h2 em {
+  color: #444;
+  font-weight: 400;
+}
+.about-manga-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(290px, 1.15fr) minmax(190px, 0.75fr);
+  grid-template-areas:
+    "scene scene scene scene scene scene scene scene identity identity identity identity"
+    "vision vision vision vision end end end end end end end end";
+  gap: 8px;
+  margin-top: 8px;
+}
+.about-panel {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 2px solid #111;
+}
+.about-panel--scene {
+  grid-area: scene;
+  background: #252525;
+}
+.about-panel--scene img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 290px;
+  object-fit: cover;
+  object-position: center 47%;
+  filter: grayscale(1) contrast(1.22) brightness(0.78);
+}
+.about-panel-screentone {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      circle,
+      rgba(0, 0, 0, 0.34) 0 0.7px,
+      transparent 0.95px
+    )
+    0 0 / 5px 5px;
+  mix-blend-mode: multiply;
+  pointer-events: none;
+}
+.about-panel--scene figcaption {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  padding: 14px 18px;
+  color: #111;
+  background: #f3f0e8;
+  font: italic 13px var(--serif);
+}
+.about-panel--identity {
+  grid-area: identity;
+  padding: clamp(22px, 3vw, 38px);
+  background: #fff;
+  background-image: radial-gradient(
+    circle,
+    rgba(17, 17, 17, 0.16) 0 0.65px,
+    transparent 0.9px
+  );
+  background-size: 7px 7px;
+}
+.about-narration {
+  display: block;
+  margin-bottom: 19px;
+  color: #4d4d4d;
+  font: 600 8px/1.45 var(--sans);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.about-panel--identity p {
+  margin: 0 0 17px;
+  color: #111;
+  font: 400 clamp(14px, 1.25vw, 17px) / 1.65 var(--serif);
+}
+.about-panel--identity p:last-child {
+  margin-bottom: 0;
+  color: #393939;
+  font-size: 12px;
+}
+.about-panel--vision {
+  grid-area: vision;
+  padding: clamp(22px, 3vw, 38px);
+  color: #fff;
+  background: radial-gradient(
+        circle,
+        rgba(255, 255, 255, 0.18) 0 0.65px,
+        transparent 0.95px
+      )
+      0 0 / 6px 6px,
+    #252525;
+}
+.about-panel--vision .about-narration {
+  color: #d0cdc5;
+}
+.about-panel--vision h3 {
+  margin: 0 0 9px;
+  color: #fff;
+  font: 400 clamp(26px, 3vw, 40px) / 1.05 var(--serif);
+}
+.about-panel--vision p {
+  max-width: 490px;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.83);
+  font: 400 12px/1.7 var(--sans);
+}
+.about-panel--page-turn {
+  grid-area: end;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: clamp(15px, 3vw, 34px);
+  padding: 22px clamp(20px, 3.5vw, 42px);
+  background: repeating-linear-gradient(
+    135deg,
+    #f3f0e8 0 12px,
+    #e8e3d8 13px,
+    #f3f0e8 14px 20px
+  );
+}
+.about-speech {
+  position: relative;
+  padding: 13px 17px;
+  border: 2px solid #111;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  font: italic 11px/1.25 var(--serif);
+  text-align: center;
+  transform: rotate(-5deg);
+}
+.about-speech::after {
+  position: absolute;
+  right: 12px;
+  bottom: -7px;
+  width: 10px;
+  height: 10px;
+  content: "";
+  border-right: 2px solid #111;
+  background: #fff;
+  transform: skew(-20deg) rotate(40deg);
+}
+.about-panel--page-turn > p {
+  max-width: 220px;
+  margin: 0;
+  color: #111;
+  font: italic 16px/1.35 var(--serif);
+}
+.about-vision-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 12px;
+  color: #fff;
+  border: 2px solid #111;
+  background: #111;
+  font: 600 8px var(--sans);
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.about-vision-link:hover {
+  color: #111;
+  background: #fff;
+}
+.about-page-number {
+  position: absolute;
+  right: 8px;
+  bottom: 5px;
+  color: rgba(17, 17, 17, 0.5);
+  font: 500 7px var(--sans);
+}
+.about-page-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 4px 3px;
+  color: rgba(243, 240, 232, 0.7);
+  font: 500 7px var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.about-page-footer i {
+  padding: 0 5px;
+  font-style: normal;
+}
+.about-page-footer b {
+  padding-left: 6px;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .home-redesign #about.manga-about {
+    padding: 0 14px 54px;
+  }
+  .about-comic-page {
+    padding: 6px;
+  }
+  .about-page-heading {
+    min-height: 112px;
+    padding: 18px;
+  }
+  .home-redesign #about .about-page-heading h2 {
+    font-size: clamp(31px, 7.5vw, 48px);
+  }
+  .about-manga-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: 220px auto auto auto;
+    grid-template-areas:
+      "scene scene scene scene scene scene"
+      "identity identity identity identity identity identity"
+      "vision vision vision vision vision vision"
+      "end end end end end end";
+    gap: 6px;
+    margin-top: 6px;
+  }
+  .about-panel--scene img {
+    min-height: 220px;
+  }
+  .about-panel--identity,
+  .about-panel--vision {
+    padding: 22px;
+  }
+  .about-panel--identity p {
+    max-width: 520px;
+    font-size: 15px;
+  }
+  .about-panel--identity p:last-child,
+  .about-panel--vision p {
+    font-size: 12px;
+  }
+  .about-panel--page-turn {
+    min-height: 145px;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    padding: 18px;
+  }
+  .about-vision-link {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-manga-grid {
+    transform: none !important;
+  }
+}

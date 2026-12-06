@@ -2,6 +2,7 @@ import TeamSection from "../sections/NewTeamList";
 import "../styles/vision.css";
 import "../styles/loader.css";
 import "../styles/team.css";
+import "../styles/manga-rest.css";
 import ScrollToTop from "../components/scroll";
 import teamMembers2022 from "../sections/teamMembers2022.json";
 import Footer from "../sections/Footer";
@@ -18,7 +19,10 @@ const VisionPage = () => {
         <div className="border">
           <div className="avatarBG">
             <div className="avatar">
-              <img src={"/teamMembers22Images/" + data.image} alt={data.designation} />
+              <img
+                src={"/teamMembers22Images/" + data.image}
+                alt={data.designation}
+              />
             </div>
           </div>
           <p>
@@ -132,7 +136,9 @@ const VisionPage = () => {
           </div>
           <TeamSection />
           <div className="section" id="team">
-            <div className="head" style={{fontSize:"6vw"}}>Core Team 2022</div>
+            <div className="head" style={{ fontSize: "6vw" }}>
+              Core Team 2022
+            </div>
 
             <div className="row">
               {data.slice(0, 3).map((item) => {
