@@ -18,7 +18,7 @@ const VisionPage = () => {
         <div className="border">
           <div className="avatarBG">
             <div className="avatar">
-              <img src={"teamMembers22Images/" + data.image} alt="image" />
+              <img src={"/teamMembers22Images/" + data.image} alt={data.designation} />
             </div>
           </div>
           <p>

@@ -15,7 +15,7 @@ const ScrollToTop = () => {
       {" "}
       { 
           <img
-            src="assets\scroll.png"
+            src="/assets/scroll.png"
             alt="^"
             className="scrollAni"
             onClick={goToTop}

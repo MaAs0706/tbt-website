@@ -3,6 +3,8 @@
 
 html {
   scroll-behavior: smooth;
+  scrollbar-color: #66786d #101917;
+  scrollbar-width: thin;
 }
 
 * {

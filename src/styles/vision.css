@@ -116,11 +116,11 @@ p.mainText {
     #endSection {
       margin: 0% -10%;
 
-      hr {
+      & hr {
         margin: 10%;
       }
 
-      p.bigText {
+      & p.bigText {
         font-size: large;
         font-style: oblique;
       }
