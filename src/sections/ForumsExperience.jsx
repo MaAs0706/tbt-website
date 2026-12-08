@@ -68,7 +68,7 @@ export default function ForumsExperience() {
   });
 
   useMotionValueEvent(scrollYProgress, "change", (value) => {
-    const next = value < 1 / 3 ? 0 : value < 2 / 3 ? 1 : 2;
+    const next = value < 0.34 ? 0 : value < 0.68 ? 1 : 2;
     setActive((current) => (current === next ? current : next));
   });
 
@@ -78,7 +78,9 @@ export default function ForumsExperience() {
       : 0;
     const sectionHeight =
       sectionRef.current?.offsetHeight ?? 4 * window.innerHeight;
-    const roomOffset = ((index + 0.5) / rooms.length) * sectionHeight;
+    const viewportHeight = window.visualViewport?.height ?? window.innerHeight;
+    const scrollableDistance = Math.max(0, sectionHeight - viewportHeight);
+    const roomOffset = ((index + 0.5) / rooms.length) * scrollableDistance;
     window.scrollTo({
       top: top + roomOffset,
       behavior: reduceMotion ? "auto" : "smooth",

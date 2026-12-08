@@ -3,10 +3,9 @@ import { RxSpeakerLoud, RxSpeakerOff } from "react-icons/rx";
 import Home from "./pages/Home";
 import VisionPage from "./pages/Vision";
 import MagicInTheAir from "./magicInTheAir.mp3";
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Route } from "react-router-dom";
 import Navbar from "./sections/Navbar";
-import { useState } from "react";
 import FourNotFour from "./pages/FourNotFour";
 import "./styles/app.css";
 
@@ -16,6 +15,13 @@ const App = () => {
   const audioRef = useRef(null);
   const [isPlaying, setIsPlaying] = useState(false);
   const [sidebarActive, setSidebarActive] = useState(false);
+  const [colorEdition, setColorEdition] = useState(
+    () => window.localStorage.getItem("tbt-color-edition") === "true"
+  );
+
+  useEffect(() => {
+    window.localStorage.setItem("tbt-color-edition", String(colorEdition));
+  }, [colorEdition]);
 
   // const playSong = () => {
   //   // to start autoplay the first time only in mobile browsers
@@ -38,7 +44,7 @@ const App = () => {
   };
 
   return (
-    <div className="app">
+    <div className={`app${colorEdition ? " color-edition" : ""}`}>
       <audio src={MagicInTheAir} loop ref={audioRef} />
       <div className="">
         <BrowserRouter>
@@ -54,13 +60,26 @@ const App = () => {
         </BrowserRouter>
       </div>
       {sidebarActive ? null : (
-        <div id="speakerIcon">
-          {isPlaying ? (
-            <RxSpeakerLoud onClick={togglePlaySong} />
-          ) : (
-            <RxSpeakerOff onClick={togglePlaySong} />
-          )}
-        </div>
+        <>
+          <button
+            className="color-edition-toggle"
+            type="button"
+            aria-pressed={colorEdition}
+            onClick={() => setColorEdition((enabled) => !enabled)}
+            title={colorEdition ? "Switch to black and white" : "Switch to color"}
+          >
+            <span aria-hidden="true">◐</span>
+            {colorEdition ? "Ink edition" : "Color edition"}
+          </button>
+          <button
+            id="speakerIcon"
+            type="button"
+            aria-label={isPlaying ? "Turn music off" : "Turn music on"}
+            onClick={togglePlaySong}
+          >
+            {isPlaying ? <RxSpeakerLoud /> : <RxSpeakerOff />}
+          </button>
+        </>
       )}
     </div>
   );

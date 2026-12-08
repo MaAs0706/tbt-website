@@ -13,6 +13,7 @@ import "../styles/experience.css";
 import "../styles/manga-cover.css";
 import "../styles/manga-rest.css";
 import "../styles/manga-forums.css";
+import "../styles/color-edition.css";
 
 const Home = () => (
   <main className="home-redesign">

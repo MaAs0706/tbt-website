@@ -1,0 +1,442 @@
+/* Color edition changes the palette and restores full-color artwork only. */
+.color-edition-toggle {
+  position: fixed;
+  z-index: 20;
+  bottom: 34px;
+  left: 78px;
+  display: inline-flex;
+  min-height: 38px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 13px;
+  color: #f3f0e8;
+  border: 1px solid rgba(243, 240, 232, 0.68);
+  background: rgba(17, 17, 17, 0.92);
+  font: 600 10px/1 var(--sans, "Poppins", sans-serif);
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: color 220ms ease, background-color 220ms ease,
+    border-color 220ms ease;
+}
+.color-edition-toggle span {
+  font-size: 17px;
+}
+.color-edition-toggle:hover,
+.color-edition-toggle:focus-visible {
+  color: #111;
+  border-color: #f3f0e8;
+  background: #f3f0e8;
+}
+.color-edition-toggle:focus-visible {
+  outline: 2px solid #d4a94f;
+  outline-offset: 3px;
+}
+#speakerIcon {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.app.color-edition {
+  --color-ink: #183c36;
+  --color-deep: #102b29;
+  --color-accent: #b65d43;
+  --color-paper: #f0dfbd;
+  --color-gold: #d2a44f;
+}
+.app.color-edition .color-edition-toggle {
+  color: #f0dfbd;
+  border-color: rgba(240, 223, 189, 0.75);
+  background: rgba(16, 43, 41, 0.94);
+}
+.app.color-edition .color-edition-toggle:hover,
+.app.color-edition .color-edition-toggle:focus-visible {
+  color: #102b29;
+  border-color: #f0dfbd;
+  background: #f0dfbd;
+}
+.app.color-edition #speakerIcon {
+  color: #f0dfbd;
+}
+
+/* Bring back the source colors in artwork while preserving its framing. */
+.app.color-edition .manga-panel--reading img,
+.app.color-edition .about-panel--scene img,
+.app.color-edition .forum-active-backdrop,
+.app.color-edition .forum-mobile-image,
+.app.color-edition .journal-image-back,
+.app.color-edition .journal-image-front img,
+.app.color-edition .team-feature-portrait img,
+.app.color-edition .team-feature-portrait:hover img,
+.app.color-edition .closing-chapter::before,
+.app.color-edition #vision #videoWrapper iframe,
+.app.color-edition #vision #team .avatar,
+.app.color-edition #footer img,
+.app.color-edition .site-header .brand img {
+  filter: none !important;
+}
+.app.color-edition .forum-writing-pen {
+  filter: drop-shadow(3px 4px 0 #183c36);
+}
+
+/* Keep the manga composition, recolor its paper, ink and scene panels. */
+.app.color-edition .home-redesign {
+  color: #f0dfbd;
+  background: #102b29;
+}
+.app.color-edition .home-redesign .hero.manga-cover {
+  color: #183c36;
+  background: #e8d7b7;
+}
+.app.color-edition .manga-page {
+  background: #183c36;
+  box-shadow: 0 18px 48px rgba(24, 60, 54, 0.2);
+}
+.app.color-edition .manga-panel {
+  border-color: #183c36;
+}
+.app.color-edition .manga-panel--title {
+  background: radial-gradient(
+        circle,
+        rgba(240, 223, 189, 0.18) 0 0.7px,
+        transparent 1px
+      )
+      0 0 / 6px 6px,
+    linear-gradient(125deg, #102b29 0 55%, #245b50 100%);
+}
+.app.color-edition .manga-panel--reading {
+  background: #245b50;
+}
+.app.color-edition .manga-panel--reading figcaption,
+.app.color-edition .manga-panel--tagline,
+.app.color-edition .manga-panel--community,
+.app.color-edition .manga-panel--join {
+  color: #183c36;
+  background-color: #f0dfbd;
+}
+.app.color-edition .manga-panel--tagline p,
+.app.color-edition .manga-panel--community p,
+.app.color-edition .manga-panel--join a,
+.app.color-edition .manga-panel--tagline .manga-narration,
+.app.color-edition .manga-panel--community .manga-narration {
+  color: #183c36;
+}
+.app.color-edition .manga-panel--tagline,
+.app.color-edition .manga-panel--community {
+  background-image: radial-gradient(
+    circle,
+    rgba(24, 60, 54, 0.15) 0 0.65px,
+    transparent 0.9px
+  );
+}
+.app.color-edition .manga-panel-spark,
+.app.color-edition .manga-community-rule,
+.app.color-edition .manga-open-book {
+  color: #d2a44f;
+}
+.app.color-edition .manga-panel--join .outline-cta {
+  color: #f0dfbd;
+  border-color: #183c36;
+  background: #183c36;
+}
+.app.color-edition .about-panel--scene {
+  background: #245b50;
+}
+.app.color-edition .about-panel--scene figcaption {
+  color: #183c36;
+  background: #f0dfbd;
+}
+
+.app.color-edition .home-redesign .forum-experience {
+  background: radial-gradient(
+      ellipse at 68% 42%,
+      rgba(210, 164, 79, 0.12),
+      transparent 38%
+    ),
+    #102b29 !important;
+}
+.app.color-edition .forum-stage {
+  background-color: #102b29;
+}
+.app.color-edition .home-redesign .forum-scroll-steps {
+  background: transparent !important;
+}
+.app.color-edition .home-redesign .forum-mobile-room {
+  color: #183c36;
+  background: #f0dfbd !important;
+}
+.app.color-edition .home-redesign .forum-mobile-room--hall {
+  background: #e7dfc7 !important;
+}
+.app.color-edition .home-redesign .forum-mobile-room--study {
+  background: #ead5b2 !important;
+}
+.app.color-edition .forum-stage {
+  border-color: #102b29;
+}
+.app.color-edition .forum-stage-shade {
+  background: linear-gradient(
+      90deg,
+      #102b29 0%,
+      #102b29 29%,
+      rgba(16, 43, 41, 0.9) 43%,
+      rgba(16, 43, 41, 0.25) 73%,
+      rgba(16, 43, 41, 0.06) 100%
+    ),
+    linear-gradient(0deg, rgba(16, 43, 41, 0.38), transparent 58%);
+}
+.app.color-edition .forum-stage-heading,
+.app.color-edition .forum-stage-content,
+.app.color-edition .forum-mobile-heading,
+.app.color-edition .forum-mobile-room {
+  border-color: #183c36;
+  background-color: #f0dfbd;
+}
+.app.color-edition .forum-stage-heading h2,
+.app.color-edition .forum-stage-content h3,
+.app.color-edition .forum-stage-content > p:not(.forum-scene-kicker),
+.app.color-edition .forum-mobile-room h3,
+.app.color-edition .forum-mobile-room > p:not(.forum-scene-kicker) {
+  color: #183c36;
+}
+.app.color-edition .forum-stage--hall .forum-stage-content {
+  color: #f0dfbd;
+  border-color: #102b29;
+  background: #245b50;
+}
+.app.color-edition .forum-stage--hall .forum-stage-content h3,
+.app.color-edition
+  .forum-stage--hall
+  .forum-stage-content
+  > p:not(.forum-scene-kicker) {
+  color: #f0dfbd;
+}
+.app.color-edition .forum-stage--hall .forum-active-backdrop,
+.app.color-edition .forum-mobile-room--hall .forum-mobile-image {
+  background-color: #244c42;
+  background-image: repeating-linear-gradient(
+      135deg,
+      transparent 0 12px,
+      rgba(240, 223, 189, 0.08) 13px,
+      transparent 14px 20px
+    ),
+    radial-gradient(
+      ellipse at 68% 30%,
+      rgba(210, 164, 79, 0.3),
+      transparent 36%
+    ),
+    linear-gradient(155deg, #456955, #17332e 72%);
+}
+
+/* Restore the library's illustrated book colors without moving its layout. */
+.app.color-edition .library-archive {
+  color: #f0dfbd;
+  background: radial-gradient(
+      ellipse at 75% 34%,
+      rgba(210, 164, 79, 0.2),
+      transparent 32%
+    ),
+    linear-gradient(120deg, #102b29, #245044 54%, #183c36);
+}
+.app.color-edition .archive-heading {
+  border-color: #183c36;
+  background: #f0dfbd;
+  box-shadow: 8px 8px 0 #183c36;
+}
+.app.color-edition .archive-heading .chapter-kicker,
+.app.color-edition .archive-heading h2,
+.app.color-edition .archive-heading h2 em,
+.app.color-edition .archive-intro {
+  color: #183c36;
+}
+.app.color-edition .archive-room {
+  border-color: rgba(210, 164, 79, 0.55);
+  background: linear-gradient(
+    180deg,
+    rgba(91, 61, 39, 0.48),
+    rgba(16, 43, 41, 0.38)
+  );
+  box-shadow: inset 0 0 80px rgba(0, 0, 0, 0.26),
+    9px 9px 0 rgba(16, 43, 41, 0.92);
+}
+.app.color-edition .archive-room::before,
+.app.color-edition .archive-room::after {
+  background: linear-gradient(
+    transparent,
+    rgba(210, 164, 79, 0.6),
+    transparent
+  );
+}
+.app.color-edition .archive-window-glow {
+  background: repeating-linear-gradient(
+    105deg,
+    transparent 0 15px,
+    rgba(255, 220, 148, 0.2) 16px,
+    transparent 18px 28px
+  );
+}
+.app.color-edition .archive-volume--moss {
+  background: linear-gradient(90deg, #324c37, #75824f 46%, #293d30);
+}
+.app.color-edition .archive-volume--umber {
+  background: linear-gradient(90deg, #573622, #a36b3c 46%, #472b20);
+}
+.app.color-edition .archive-volume--pine {
+  background: linear-gradient(90deg, #17473c, #3a7961 45%, #16392f);
+}
+.app.color-edition .archive-volume--clay {
+  background: linear-gradient(90deg, #7c3828, #c36c48 47%, #5a2b22);
+}
+.app.color-edition .archive-volume--olive {
+  background: linear-gradient(90deg, #62572d, #a5964d 46%, #474328);
+}
+.app.color-edition .archive-volume--ink {
+  background: linear-gradient(90deg, #24475a, #4d7890 48%, #1c3442);
+}
+.app.color-edition .archive-featured-volume {
+  color: #f0dfbd;
+  border-color: rgba(210, 164, 79, 0.78);
+  background: linear-gradient(90deg, #6f3328, #a9563e 46%, #54251f);
+}
+.app.color-edition .archive-volume-title,
+.app.color-edition .archive-volume-mark,
+.app.color-edition .archive-spine-title {
+  color: #f0dfbd;
+}
+.app.color-edition .archive-shelf-top,
+.app.color-edition .archive-shelf-bottom {
+  border-color: #b17a48;
+  background: repeating-linear-gradient(
+    90deg,
+    #583b29 0 14px,
+    #9b6740 15px 18px
+  );
+}
+.app.color-edition .archive-hint {
+  color: #f0dfbd;
+}
+.app.color-edition .archive-reveal {
+  color: #183c36;
+  border-color: #183c36;
+  background: #f0dfbd;
+}
+.app.color-edition .archive-reveal-label,
+.app.color-edition .archive-reveal h3,
+.app.color-edition .archive-reveal p:not(.archive-reveal-label) {
+  color: #183c36;
+}
+.app.color-edition .archive-reveal a {
+  color: #f0dfbd;
+  border-color: #183c36;
+  background: #183c36;
+}
+
+.app.color-edition .journal-archive {
+  color: #183c36;
+  background-color: #e8d7b7 !important;
+  background-image: radial-gradient(
+    circle,
+    rgba(24, 60, 54, 0.14) 0 0.7px,
+    transparent 0.95px
+  ) !important;
+}
+.app.color-edition .journal-header,
+.app.color-edition .journal-entry,
+.app.color-edition .journal-image-front,
+.app.color-edition .journal-image-back {
+  border-color: #183c36;
+  background-color: #f0dfbd;
+}
+.app.color-edition .journal-image-stack {
+  border-color: #183c36;
+  background: #245b50;
+}
+.app.color-edition .journal-header .chapter-kicker,
+.app.color-edition .journal-header h2,
+.app.color-edition .journal-header h2 em,
+.app.color-edition .journal-header > p:last-child,
+.app.color-edition .journal-entry h3,
+.app.color-edition .journal-description,
+.app.color-edition .journal-link {
+  color: #183c36;
+}
+.app.color-edition .journal-index {
+  background: #d7b66d;
+}
+
+.app.color-edition .home-redesign #team.team-portrait-chapter {
+  background: radial-gradient(
+        circle,
+        rgba(240, 223, 189, 0.12) 0 0.7px,
+        transparent 0.95px
+      )
+      0 0 / 7px 7px,
+    #102b29;
+}
+.app.color-edition .team-intro {
+  border-color: #f0dfbd;
+  background: #183c36;
+}
+.app.color-edition .team-feature,
+.app.color-edition .team-feature-portrait figcaption {
+  background: #f0dfbd;
+}
+.app.color-edition .team-feature-portrait,
+.app.color-edition .team-feature-rule {
+  border-color: #183c36;
+  background-color: #183c36;
+}
+.app.color-edition .team-feature-copy h3,
+.app.color-edition .team-feature-portrait figcaption,
+.app.color-edition .team-feature-portrait figcaption span,
+.app.color-edition .team-feature-label {
+  color: #183c36;
+}
+.app.color-edition .team-index button.is-active,
+.app.color-edition .team-index button:hover {
+  color: #183c36;
+  border-color: #d2a44f;
+  background: #f0dfbd;
+}
+.app.color-edition .closing-chapter {
+  background: #102b29;
+}
+.app.color-edition .closing-chapter::before {
+  filter: saturate(1.05) contrast(1.08) !important;
+}
+.app.color-edition .closing-comic-panel {
+  border-color: #183c36;
+  background: rgba(16, 43, 41, 0.9);
+  box-shadow: 10px 10px 0 rgba(210, 164, 79, 0.76);
+}
+.app.color-edition #footer,
+.app.color-edition #footer footer {
+  color: #f0dfbd;
+  background: #102b29;
+}
+.app.color-edition #footer hr {
+  border-color: rgba(240, 223, 189, 0.48);
+}
+
+@media (max-width: 600px) {
+  .color-edition-toggle {
+    bottom: 32px;
+    left: 68px;
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 900px) {
+  .app.color-edition .home-redesign .forum-scroll-steps {
+    background: #102b29 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .color-edition-toggle {
+    transition: none;
+  }
+}
